@@ -125,6 +125,8 @@ pedal_wired() {
 run "SMK-37 PEDAL jack: the keys' sustain (CC 64 in the synth, CC 64 out), after the keys, MIDI pedal and foot apart" pedal_wired
 $CC -O2 -w -Ifirmware/hal -o "$OUT/smk_scan_test" tests/smk_scan_test.c
 run "SMK-37 analog scan: every input once a cycle, the battery read again after a mux C conversion" "$OUT/smk_scan_test"
+$CC -O2 -w -Ifirmware/hal -o "$OUT/smk_padmask_test" tests/smk_padmask_test.c
+run "SMK-37 pads: one hit per tap, release and quick hits after it, no repeat while held" "$OUT/smk_padmask_test"
 $CC -o "$OUT/smk_wheel_test" tests/smk_wheel_test.c
 run "SMK-37 wheels: BEND UP / DOWN, the calibration (full travel = full range, re-centre), back to 0 at rest" "$OUT/smk_wheel_test"
 $CC -O2 -w -DSMK_MIX=1 -Ibuild/gen -Ifirmware/src -o "$OUT/smk_mix_test" tests/smk_mix_test.c -lm
